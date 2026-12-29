@@ -14,8 +14,8 @@ model File {
   id        String   @id @onCreate(cuid(2))
   title     String
   type      FileType
-  url       String   @unique
-  size      Int // in kB
+  key       String   @unique
+  size      Int // in bytes
   createdAt DateTime @onCreate(now())
-  updatedAt DateTime @onUpdate(now())
+  updatedAt DateTime @default(now()) @onUpdate(now())
 }

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'c3304915630822dd9e01db56f43bb0d615c41f6a3a229627cb062035990cfde7'>;
+  StorageHashBase<'fba90a75cac7d58ecdb4a14b76d3366dba2d973366587bfae5c5237227d8ed58'>;
 export type ExecutionHash =
   ExecutionHashBase<'fc1c2b8acb7c4dda9e625fbb3c21d30b00f14b1f5da92bdb197341653378437b'>;
 export type ProfileHash =
@@ -347,11 +347,11 @@ export namespace Models {
   export type public_File = {
     createdAt: FieldOutputTypes['public']['File']['createdAt'];
     id: FieldOutputTypes['public']['File']['id'];
+    key: FieldOutputTypes['public']['File']['key'];
     size: FieldOutputTypes['public']['File']['size'];
     title: FieldOutputTypes['public']['File']['title'];
     type: FieldOutputTypes['public']['File']['type'];
     updatedAt: FieldOutputTypes['public']['File']['updatedAt'];
-    url: FieldOutputTypes['public']['File']['url'];
     readonly [RelationKeys]?: never;
   };
 }
@@ -395,6 +395,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly key: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly size: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -417,18 +423,13 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly url: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
                   readonly many: false;
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['url'] }];
+              uniques: readonly [{ readonly columns: readonly ['key'] }];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
@@ -469,6 +470,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly key: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly size: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -489,10 +494,6 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly url: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
             };
             readonly relations: Record<string, never>;
             readonly storage: {
@@ -501,11 +502,11 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
+                readonly key: { readonly column: 'key' };
                 readonly size: { readonly column: 'size' };
                 readonly title: { readonly column: 'title' };
                 readonly type: { readonly column: 'type' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
-                readonly url: { readonly column: 'url' };
               };
             };
           };

@@ -51,6 +51,13 @@
                   "kind": "scalar"
                 }
               },
+              "key": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "size": {
                 "nullable": false,
                 "type": {
@@ -87,13 +94,6 @@
                     "precision": 3
                   }
                 }
-              },
-              "url": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
               }
             },
             "relations": {},
@@ -104,6 +104,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "key": {
+                  "column": "key"
                 },
                 "size": {
                   "column": "size"
@@ -116,9 +119,6 @@
                 },
                 "updatedAt": {
                   "column": "updatedAt"
-                },
-                "url": {
-                  "column": "url"
                 }
               },
               "namespaceId": "public",
@@ -156,6 +156,11 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "key": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "size": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -180,15 +185,14 @@
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
                   }
-                },
-                "url": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -201,7 +205,7 @@
               "uniques": [
                 {
                   "columns": [
-                    "url"
+                    "key"
                   ]
                 }
               ]
@@ -222,7 +226,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c3304915630822dd9e01db56f43bb0d615c41f6a3a229627cb062035990cfde7"
+    "storageHash": "fba90a75cac7d58ecdb4a14b76d3366dba2d973366587bfae5c5237227d8ed58"
   },
   "execution": {
     "executionHash": "fc1c2b8acb7c4dda9e625fbb3c21d30b00f14b1f5da92bdb197341653378437b",
