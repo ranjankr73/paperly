@@ -1,0 +1,190 @@
+[
+  {
+    "id": "renameColumn.File.url",
+    "label": "Rename column \"File\".\"url\" to \"key\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "key",
+        "table": "File"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"url\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "File",
+          "url"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"url\" on \"File\""
+        }
+      },
+      {
+        "description": "ensure column \"key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "File",
+          "key"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"key\" on \"File\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"url\" to \"key\"",
+        "sql": "ALTER TABLE \"public\".\"File\" RENAME COLUMN \"url\" TO \"key\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "File",
+          "key"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"key\" on \"File\""
+        }
+      },
+      {
+        "description": "verify column \"url\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "File",
+          "url"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"url\" on \"File\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.public.File.File_url_key.rename",
+    "label": "Rename unique constraint \"File_url_key\" to \"File_key_key\" on \"File\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "File_key_key",
+        "table": "File"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"File_url_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "File_url_key",
+          "public",
+          "\"public\".\"File\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"File_url_key\" on \"File\""
+        }
+      },
+      {
+        "description": "ensure constraint \"File_key_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "File_key_key",
+          "public",
+          "\"public\".\"File\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"File_key_key\" on \"File\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename unique constraint \"File_url_key\" to \"File_key_key\"",
+        "sql": "ALTER TABLE \"public\".\"File\" RENAME CONSTRAINT \"File_url_key\" TO \"File_key_key\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"File_key_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "File_key_key",
+          "public",
+          "\"public\".\"File\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"File_key_key\" on \"File\""
+        }
+      },
+      {
+        "description": "verify constraint \"File_url_key\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "File_url_key",
+          "public",
+          "\"public\".\"File\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"File_url_key\" on \"File\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "setDefault.File.updatedAt",
+    "label": "Set default on \"File\".\"updatedAt\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "updatedAt",
+        "table": "File"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"updatedAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "File",
+          "updatedAt"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"updatedAt\" on \"File\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"updatedAt\"",
+        "sql": "ALTER TABLE \"public\".\"File\" ALTER COLUMN \"updatedAt\" SET DEFAULT (now())"
+      }
+    ],
+    "postcheck": []
+  }
+]
