@@ -1,0 +1,21 @@
+// use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum FileType {
+  PNG
+  JPEG
+  PDF
+}
+
+model File {
+  id        String   @id @onCreate(cuid(2))
+  title     String
+  type      FileType
+  url       String   @unique
+  size      Int // in kB
+  createdAt DateTime @onCreate(now())
+  updatedAt DateTime @onUpdate(now())
+}
