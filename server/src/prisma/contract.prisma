@@ -16,19 +16,6 @@ model File {
   type      FileType
   key       String   @unique
   size      Int // in bytes
-  userId    String?
-  createdAt DateTime @onCreate(now())
-  updatedAt DateTime @default(now()) @onUpdate(now())
-
-  user      User?    @relation(fields: [userId], references: [id])
-}
-
-model User {
-  id        String   @id @onCreate(cuid(2))
-  name      String?
-  email     String   @unique
-  password  String
-  files     File[]
   createdAt DateTime @onCreate(now())
   updatedAt DateTime @default(now()) @onUpdate(now())
 }
