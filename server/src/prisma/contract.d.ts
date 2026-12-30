@@ -20,7 +20,7 @@ import type {
 export type StorageHash =
   StorageHashBase<'fba90a75cac7d58ecdb4a14b76d3366dba2d973366587bfae5c5237227d8ed58'>;
 export type ExecutionHash =
-  ExecutionHashBase<'fc1c2b8acb7c4dda9e625fbb3c21d30b00f14b1f5da92bdb197341653378437b'>;
+  ExecutionHashBase<'1896ee13031c4741433321227549b88b7457a1cb586e9d976c4fa96f8fbc6156'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -359,6 +359,7 @@ export namespace Models {
 export declare const models: {
   public: {
     File: Models.public_File;
+    User: Models.public_User;
   };
 };
 
@@ -451,6 +452,7 @@ type ContractBase = Omit<
   readonly targetFamily: 'sql';
   readonly roots: {
     readonly File: { readonly namespace: 'public' & NamespaceId; readonly model: 'File' };
+    readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
@@ -495,7 +497,17 @@ type ContractBase = Omit<
                 };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly user: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'File';
               readonly namespaceId: 'public';
@@ -589,6 +601,38 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'File';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'User';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'User';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'User';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };
